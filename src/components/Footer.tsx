@@ -1,9 +1,12 @@
-import { Wifi, MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { solutions } from '../i18n/solutions';
+import { Link } from '../router';
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const f = t.footer;
+  const s = solutions[lang];
 
   return (
     <footer className="bg-steel-950 text-steel-300">
@@ -12,26 +15,28 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 bg-steel-600 rounded-lg flex items-center justify-center">
-                <Wifi className="w-5 h-5 text-white" />
-              </div>
+              <span aria-hidden className="w-9 h-9 rounded-full border border-steel-500 grid place-items-center">
+                <span className="w-3.5 h-3.5 bg-mint-300 rounded-[3px] rotate-45" />
+              </span>
               <div className="leading-tight">
                 <span className="block text-white font-bold text-base">MiraiTech</span>
                 <span className="block text-steel-400 text-[10px] font-medium tracking-widest uppercase">Denmark</span>
               </div>
             </div>
-            <p className="text-steel-400 text-sm leading-relaxed max-w-xs">{f.tagline}</p>
-            <p className="text-steel-500 text-xs mt-4">
-              Dragør · Tårnby · Amager · København
-            </p>
+            <p className="text-steel-400 text-sm leading-relaxed max-w-xs">{s.footer.tagline}</p>
+            <p className="text-steel-500 text-xs mt-4">{s.footer.areas}</p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">{f.servicesHeading}</h4>
-            <ul className="space-y-2 text-sm text-steel-400">
-              {f.servicesList.map((s) => (
-                <li key={s}>{s}</li>
+            <h4 className="text-white font-semibold text-sm mb-4">{s.footer.solutionsTitle}</h4>
+            <ul className="space-y-2 text-sm">
+              {s.catalogue.categories.map((cat) => (
+                <li key={cat.id}>
+                  <Link to={cat.link ? cat.link.to : `/#solution-${cat.id}`} className="text-steel-400 hover:text-white transition-colors">
+                    {cat.title}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -47,9 +52,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:hometechdenmark@gmail.com" className="flex items-center gap-2 text-steel-400 hover:text-white transition-colors">
+                <a href="mailto:miraitech@gmail.com" className="flex items-center gap-2 text-steel-400 hover:text-white transition-colors">
                   <Mail className="w-4 h-4 flex-shrink-0" />
-                  hometechdenmark@gmail.com
+                  miraitech@gmail.com
                 </a>
               </li>
               <li>
@@ -82,7 +87,7 @@ export default function Footer() {
           <p className="text-steel-500 text-xs">
             &copy; {new Date().getFullYear()} MiraiTech Denmark. {f.copyright}
           </p>
-          <p className="text-steel-600 text-xs">{f.slogan}</p>
+          <p className="text-steel-600 text-xs">{lang === 'da' ? 'Design · Levering · Drift' : 'Design · Deliver · Operate'}</p>
         </div>
       </div>
     </footer>

@@ -8,14 +8,32 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    @apply text-steel-900 bg-white;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    @apply text-steel-800 bg-steel-50 antialiased;
+  }
+
+  /* Headlines: tighter letter spacing like the Digital Ecosystem page */
+  h1, h2, h3 {
+    letter-spacing: -0.035em;
+  }
+
+  /* Leave room for the fixed menu bar when jumping to a section */
+  section[id], [id].scroll-target {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  /* Small uppercase label above headings */
+  .eyebrow {
+    @apply text-xs font-bold uppercase mb-4;
+    letter-spacing: 0.18em;
   }
 }
 
 @layer utilities {
   .section-pad {
-    @apply py-20 px-4 sm:px-6 lg:px-8;
+    @apply py-24 px-4 sm:px-6 lg:px-8;
   }
 
   .container-max {

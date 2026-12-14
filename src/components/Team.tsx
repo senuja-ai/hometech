@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { solutions } from '../i18n/solutions';
 import { teamMembers } from '../data/team';
 
 export default function Team() {
@@ -25,7 +26,7 @@ export default function Team() {
               {tm.badge}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-steel-900 mb-2">{tm.heading}</h2>
-            <p className="text-steel-500 text-lg max-w-xl">{tm.subtitle}</p>
+            <p className="text-steel-500 text-lg max-w-xl">{solutions[lang].teamSubtitle}</p>
           </div>
 
           {/* Arrow controls */}

@@ -2,12 +2,13 @@ import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { PREFILL_EVENT, PREFILL_KEY } from '../i18n/monitoring';
 import { useLanguage } from '../context/LanguageContext';
+import { solutions } from '../i18n/solutions';
 
-const areas = ['Dragør', 'Tårnby', 'Amager', 'København'];
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const c = t.contact;
+  const areas = solutions[lang].contactAreas;
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sent, setSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -111,13 +112,13 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <a href="mailto:hometechdenmark@gmail.com" className="flex items-center gap-4 group">
+                <a href="mailto:miraitech@gmail.com" className="flex items-center gap-4 group">
                   <div className="w-11 h-11 bg-steel-700 group-hover:bg-mint-500 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors">
                     <Mail className="w-5 h-5 text-white" />
                   </div>
                   <div>
                     <p className="text-steel-400 text-xs uppercase tracking-wide">{c.info.emailLabel}</p>
-                    <p className="text-white font-semibold break-all">hometechdenmark@gmail.com</p>
+                    <p className="text-white font-semibold break-all">miraitech@gmail.com</p>
                   </div>
                 </a>
 

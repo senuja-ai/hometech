@@ -7,8 +7,6 @@ export const translations = {
       ForCompanies: 'For Companies',
       aiSolutions: 'AI Solutions',
       monitoring: 'Smart Monitoring',
-      ecosystem: 'Digital Ecosystem',
-      home: 'Home',
       Prices: 'Prices',
       whyUs: 'Why Us',
       about: 'About',
@@ -328,8 +326,6 @@ export const translations = {
       ForCompanies: 'Til Virksomheder',
       aiSolutions: 'AI-løsninger',
       monitoring: 'Overvågning',
-      ecosystem: 'Digitalt økosystem',
-      home: 'Forside',
       prices: 'Priser',
       whyUs: 'Hvorfor os',
       about: 'Om os',
@@ -368,7 +364,7 @@ export const translations = {
     ForHomes: {
     badge: 'Til hjemmet',
     heading: 'Hvordan hjælper vi dit hjem?',
-    subtitle: 'Fra personlige computere til smarte hjemmeenhederFra personlige computere til smarte hjemmeenheder',
+    subtitle: 'Fra personlige computere til smarte hjemmeenheder',
     bottomNote: "Er du ikke sikker på, om vi kan hjælpe med dit hjem? Ring til os – så finder vi ud af det sammen.",
     cards: [
     {

@@ -1,43 +1,33 @@
 import { createContext, useContext, useEffect, useState, ReactNode, MouseEvent, AnchorHTMLAttributes } from 'react';
 
 /**
- * A tiny page router (no extra package needed).
- * Pages have clean addresses like /monitoring. On Netlify, public/_redirects
- * sends every address to index.html so refreshing or sharing a page works.
+ * A tiny router (no extra package needed).
+ * The home page holds the general sections (about, services, team, contact).
+ * Only niche products get their own page:
+ *   /smart-monitoring    – WaterGuard, StableGuard, FireGuard, AgriGuard (this app)
+ *   /digital-ecosystem/  – a stand-alone page in public/digital-ecosystem/
+ * On Netlify, public/_redirects sends other addresses to index.html.
  */
 
 export const PAGES = {
   home: '/',
-  homes: '/homes',
-  ai: '/ai-solutions',
-  companies: '/companies',
   monitoring: '/smart-monitoring',
-  ecosystem: '/digital-ecosystem',
-  about: '/about',
-  contact: '/contact',
+  ecosystem: '/digital-ecosystem/', // separate static page, not part of this app
 } as const;
 
-// Old one-page anchors (e.g. ithjem.dk/#waterguard, buttons with href="#contact")
-// and the page that now holds them.
-const ANCHOR_PAGES: Record<string, string> = {
-  about: PAGES.about,
-  team: PAGES.about,
-  'why-us': PAGES.home,
-  'For-Homes': PAGES.homes,
-  'AI-Solutions': PAGES.ai,
-  'For-Companies': PAGES.companies,
-  'smart-monitoring': PAGES.monitoring,
-  'monitoring-how': PAGES.monitoring,
-  waterguard: PAGES.monitoring,
-  stableguard: PAGES.monitoring,
-  fireguard: PAGES.monitoring,
-  agriguard: PAGES.monitoring,
-  'digital-ecosystem': PAGES.ecosystem,
-  contact: PAGES.contact,
+// Sections and the page they live on.
+const MONITORING_ANCHORS = new Set(['smart-monitoring', 'monitoring-how', 'waterguard', 'stableguard', 'fireguard', 'agriguard']);
+const HOME_ANCHORS = new Set([
+  'top', 'about', 'solutions', 'why-us', 'team', 'contact',
+  'solution-monitoring', 'solution-ecosystem', 'solution-ai', 'solution-business', 'solution-support',
+]);
+// Old section names from the earlier one-page site → their place in the solutions catalogue.
+const RENAMED: Record<string, string> = {
+  'For-Homes': 'solution-support',
+  'AI-Solutions': 'solution-ai',
+  'For-Companies': 'solution-business',
+  products: 'solutions',
 };
-
-// Anchors that are the top of their page (no need to scroll to them).
-const PAGE_TOP_ANCHORS = new Set(['about', 'For-Homes', 'AI-Solutions', 'For-Companies', 'smart-monitoring', 'digital-ecosystem', 'contact']);
 
 interface RouterValue {
   path: string;
@@ -46,28 +36,25 @@ interface RouterValue {
 
 const RouterContext = createContext<RouterValue>({ path: '/', navigate: () => {} });
 
-function normalise(path: string) {
-  const p = path.replace(/\/+$/, '') || '/';
-  return p;
-}
+const normalise = (path: string) => path.replace(/\/+$/, '') || '/';
 
 function scrollToHash(hash: string) {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
-  if (!id) return window.scrollTo({ top: 0 });
-  // Wait a frame so the new page is on screen first.
-  requestAnimationFrame(() => {
-    const el = document.getElementById(id);
+  // Give the new page a moment to appear, then scroll (the CSS adds room for the menu bar).
+  setTimeout(() => {
+    const el = id && document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     else window.scrollTo({ top: 0 });
-  });
+  }, 60);
 }
 
-/** Where an old "#anchor" now lives, e.g. "#waterguard" → "/smart-monitoring#waterguard". */
+/** Where a "#section" lives: e.g. "#waterguard" → "/smart-monitoring#waterguard", "#contact" → "/#contact". */
 export function resolveAnchor(hash: string): string | null {
-  const id = decodeURIComponent(hash.replace(/^#/, ''));
-  const page = ANCHOR_PAGES[id];
-  if (!page) return null;
-  return PAGE_TOP_ANCHORS.has(id) ? page : `${page}#${id}`;
+  const raw = decodeURIComponent(hash.replace(/^#/, ''));
+  const id = RENAMED[raw] ?? raw;
+  if (MONITORING_ANCHORS.has(id)) return id === 'smart-monitoring' ? PAGES.monitoring : `${PAGES.monitoring}#${id}`;
+  if (HOME_ANCHORS.has(id)) return `/#${id}`;
+  return null;
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
@@ -75,37 +62,55 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   function navigate(to: string) {
     const url = new URL(to, window.location.origin);
+    if (normalise(url.pathname) === normalise(PAGES.ecosystem)) {
+      window.location.href = url.href; // stand-alone page: load it normally
+      return;
+    }
     const samePage = normalise(url.pathname) === normalise(window.location.pathname);
     window.history.pushState({}, '', url.pathname + url.search + url.hash);
     setPath(normalise(url.pathname));
     if (url.hash) scrollToHash(url.hash);
     else if (!samePage) window.scrollTo({ top: 0 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   useEffect(() => {
-    // Old links such as ithjem.dk/#waterguard → the new page.
-    if (normalise(window.location.pathname) === '/' && window.location.hash) {
-      const target = resolveAnchor(window.location.hash);
+    // Old links such as ithjem.dk/#waterguard (now on the Smart Monitoring page) or
+    // ithjem.dk/#For-Homes (now a category in the solutions catalogue) are forwarded.
+    const forwardOldLink = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = normalise(window.location.pathname) === '/' ? resolveAnchor(hash) : null;
       if (target) {
         const url = new URL(target, window.location.origin);
-        window.history.replaceState({}, '', url.pathname + url.hash);
-        setPath(normalise(url.pathname));
-        if (url.hash) setTimeout(() => scrollToHash(url.hash), 50);
+        if (url.pathname + url.hash !== window.location.pathname + hash) {
+          window.history.replaceState({}, '', url.pathname + url.hash);
+          setPath(normalise(url.pathname));
+        }
+        scrollToHash(url.hash || hash);
+      } else {
+        scrollToHash(hash);
       }
-    } else if (window.location.hash) {
-      setTimeout(() => scrollToHash(window.location.hash), 50);
-    }
+    };
+    forwardOldLink();
 
-    const onPop = () => setPath(normalise(window.location.pathname));
+    const onPop = () => {
+      setPath(normalise(window.location.pathname));
+      if (window.location.hash) scrollToHash(window.location.hash);
+    };
     window.addEventListener('popstate', onPop);
 
-    // Any in-page link like href="#contact" whose section is on another page now.
+    // The address bar changed to e.g. /#waterguard while the site is open.
+    const onHashChange = () => forwardOldLink();
+    window.addEventListener('hashchange', onHashChange);
+
+    // Links like href="#contact": scroll if the section is on this page, otherwise go to its page.
     const onClick = (e: globalThis.MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as HTMLElement).closest('a');
       const href = a?.getAttribute('href');
       if (!a || !href || !href.startsWith('#') || href === '#') return;
-      if (document.getElementById(decodeURIComponent(href.slice(1)))) return; // section is on this page: normal scroll
+      if (document.getElementById(decodeURIComponent(href.slice(1)))) return; // on this page: normal smooth scroll
       const target = resolveAnchor(href);
       if (!target) return;
       e.preventDefault();
@@ -114,6 +119,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     document.addEventListener('click', onClick);
     return () => {
       window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onHashChange);
       document.removeEventListener('click', onClick);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,7 +132,7 @@ export function useRouter() {
   return useContext(RouterContext);
 }
 
-/** A link to another page of the site (keeps the page from reloading). */
+/** A link inside the site. Plain clicks don't reload the page; Ctrl/⌘-click still opens a new tab. */
 export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const { navigate } = useRouter();
   function handle(e: MouseEvent<HTMLAnchorElement>) {
