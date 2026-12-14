@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { PREFILL_EVENT } from '../i18n/monitoring';
+import { PREFILL_EVENT, PREFILL_KEY } from '../i18n/monitoring';
 import { useLanguage } from '../context/LanguageContext';
 
 const areas = ['Dragør', 'Tårnby', 'Amager', 'København'];
@@ -22,6 +22,14 @@ export default function Contact() {
       setForm((f) => (f.message.trim() ? f : { ...f, message: text }));
     }
     window.addEventListener(PREFILL_EVENT, onPrefill);
+    // Arriving from another page with an enquiry template waiting.
+    try {
+      const waiting = sessionStorage.getItem(PREFILL_KEY);
+      if (waiting) {
+        sessionStorage.removeItem(PREFILL_KEY);
+        setForm((f) => (f.message.trim() ? f : { ...f, message: waiting }));
+      }
+    } catch { /* storage blocked */ }
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
   }, []);
 

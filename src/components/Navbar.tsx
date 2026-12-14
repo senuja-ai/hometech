@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Wifi } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { Lang } from '../i18n/translations';
+import { Link, PAGES, useRouter } from '../router';
 import DanishFlag from './flags/DanishFlag';
 import UKFlag from './flags/UKFlag';
 
@@ -45,6 +46,7 @@ function LangToggle() {
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const { path } = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -54,14 +56,16 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const nav = t.nav as typeof t.nav & { ecosystem: string };
+  // Each item is its own page now.
   const navLinks = [
-    { label: t.nav.about, href: '#about' },
-    { label: t.nav.ForHomes, href: '#For-Homes' },
-    { label: t.nav.aiSolutions, href: '#AI-Solutions' },
-    { label: t.nav.ForCompanies, href: '#For-Companies' },
-    { label: t.nav.monitoring, href: '#smart-monitoring' },
-    { label: t.nav.whyUs, href: '#why-us' },
-    { label: t.nav.contact, href: '#contact' },
+    { label: nav.about, href: PAGES.about },
+    { label: nav.ForHomes, href: PAGES.homes },
+    { label: nav.aiSolutions, href: PAGES.ai },
+    { label: nav.ForCompanies, href: PAGES.companies },
+    { label: nav.monitoring, href: PAGES.monitoring },
+    { label: nav.ecosystem, href: PAGES.ecosystem },
+    { label: nav.contact, href: PAGES.contact },
   ];
 
   return (
@@ -70,28 +74,31 @@ export default function Navbar() {
         scrolled ? 'bg-steel-900 shadow-lg' : 'bg-steel-900/95'
       }`}
     >
-      <div className="container-max flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+      <div className="container-max flex items-center justify-between gap-6 h-16 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
+        <Link to={PAGES.home} className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 bg-steel-500 rounded-lg flex items-center justify-center group-hover:bg-steel-400 transition-colors">
             <Wifi className="w-5 h-5 text-white" />
           </div>
           <div className="leading-tight">
-            <span className="block text-white font-bold text-base tracking-tight">HomeTech</span>
+            <span className="block text-white font-bold text-base tracking-tight">MiraiTech</span>
             <span className="block text-steel-300 text-[10px] font-medium tracking-widest uppercase">Denmark</span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden xl:flex items-center gap-5">
+        <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
-              className="text-steel-200 hover:text-white text-sm font-medium whitespace-nowrap transition-colors"
+              to={l.href}
+              aria-current={path === l.href ? 'page' : undefined}
+              className={`text-[13px] 2xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                path === l.href ? 'text-white underline decoration-mint-500 decoration-2 underline-offset-8' : 'text-steel-200 hover:text-white'
+              }`}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <LangToggle />
           <a
@@ -119,14 +126,17 @@ export default function Navbar() {
       {open && (
         <div className="xl:hidden bg-steel-900 border-t border-steel-800 px-4 pb-4">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={l.href}
               onClick={() => setOpen(false)}
-              className="block py-3 text-steel-200 hover:text-white text-sm font-medium border-b border-steel-800 last:border-0 transition-colors"
+              aria-current={path === l.href ? 'page' : undefined}
+              className={`block py-3 text-sm font-medium border-b border-steel-800 last:border-0 transition-colors ${
+                path === l.href ? 'text-white' : 'text-steel-200 hover:text-white'
+              }`}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href="tel:+4571875494"

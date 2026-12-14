@@ -1,2 +1,2 @@
-# hometech
-hometech website folder
+# MiraiTech Denmark
+MiraiTech Denmark website (ithjem.dk)

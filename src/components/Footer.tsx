@@ -16,7 +16,7 @@ export default function Footer() {
                 <Wifi className="w-5 h-5 text-white" />
               </div>
               <div className="leading-tight">
-                <span className="block text-white font-bold text-base">HomeTech</span>
+                <span className="block text-white font-bold text-base">MiraiTech</span>
                 <span className="block text-steel-400 text-[10px] font-medium tracking-widest uppercase">Denmark</span>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function Footer() {
 
         <div className="border-t border-steel-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-steel-500 text-xs">
-            &copy; {new Date().getFullYear()} HomeTech Denmark. {f.copyright}
+            &copy; {new Date().getFullYear()} MiraiTech Denmark. {f.copyright}
           </p>
           <p className="text-steel-600 text-xs">{f.slogan}</p>
         </div>

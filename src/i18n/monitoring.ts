@@ -264,7 +264,7 @@ export const monitoring = {
     enquiryButton: 'Send an enquiry',
     enquiryPhone: 'Or call 71 87 54 94',
     prefill:
-      'Hi HomeTech,\n\nI am interested in smart monitoring (WaterGuard / StableGuard / FireGuard / AgriGuard).\n\nType of site:\nWhat we want to monitor or control:\nNumber of rooms / buildings / locations:\nExisting gateway, network or platform:\nWho should receive alerts:\n',
+      'Hi MiraiTech,\n\nI am interested in smart monitoring (WaterGuard / StableGuard / FireGuard / AgriGuard).\n\nType of site:\nWhat we want to monitor or control:\nNumber of rooms / buildings / locations:\nExisting gateway, network or platform:\nWho should receive alerts:\n',
   },
 
   da: {
@@ -529,12 +529,15 @@ export const monitoring = {
     enquiryButton: 'Send en forespørgsel',
     enquiryPhone: 'Eller ring på 71 87 54 94',
     prefill:
-      'Hej HomeTech,\n\nJeg er interesseret i smart overvågning (WaterGuard / StableGuard / FireGuard / AgriGuard).\n\nType af sted:\nHvad vi vil overvåge eller styre:\nAntal rum / bygninger / lokationer:\nEksisterende gateway, netværk eller system:\nHvem skal modtage alarmer:\n',
+      'Hej MiraiTech,\n\nJeg er interesseret i smart overvågning (WaterGuard / StableGuard / FireGuard / AgriGuard).\n\nType af sted:\nHvad vi vil overvåge eller styre:\nAntal rum / bygninger / lokationer:\nEksisterende gateway, netværk eller system:\nHvem skal modtage alarmer:\n',
   },
 };
 
 // Opens the contact form with the enquiry template filled in (if the message field is empty).
-export const PREFILL_EVENT = 'hometech:prefill-contact';
+export const PREFILL_EVENT = 'miraitech:prefill-contact';
+export const PREFILL_KEY = 'miraitech:prefill-message';
 export function prefillContact(message: string) {
+  // The contact form lives on its own page now: keep the text until that page opens.
+  try { sessionStorage.setItem(PREFILL_KEY, message); } catch { /* storage blocked */ }
   window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: message }));
 }
