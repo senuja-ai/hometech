@@ -21,8 +21,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Senuja',
     photo: 'https://i.postimg.cc/NjKdX2ZJ/senuja-employyee.jpg',
     role: {
-      en: 'Lead IT Technician',
-      da: 'Ledende IT-tekniker',
+      en: 'Co-founder',
+      da: 'Medstifter',
     },
     bio: {
       en: 'Senuja is a skilled IT professional with a hands-on approach from computer hardware, to tech support. Certified in Windows tech support and programming, he has a talent for explaining complex tech in plain language.',
@@ -33,20 +33,20 @@ export const teamMembers: TeamMember[] = [
     name: 'Sewwandi',
     photo: 'https://i.postimg.cc/VLHH6PKm/imageedit-2-2091943460.jpg',
     role: {
-      en: 'support IT Technician',
-      da: 'support IT-tekniker',
+      en: 'Founder',
+      da: 'Stifter',
     },
     bio: {
-      en: 'Sewwandi is one of support technicians excelling in customer support and is very helpful. She is good at teaching our customers how to use interfaces.',
-      da: 'Sewwandi er en af ​​de supportteknikere, der udmærker sig inden for kundesupport, og hun er meget hjælpsom. Hun er god til at lære vores kunder, hvordan man bruger brugerflader.',
+      en: 'Sewwandi is the founder of MiraiTech Denmark, with years of IT experience. She excels in customer support and is very helpful. She is good at teaching our customers how to use interfaces.',
+      da: 'Sewwandi er stifteren af MiraiTech Denmark og har mange års erfaring med IT. Hun udmærker sig inden for kundesupport og er meget hjælpsom. Hun er god til at lære vores kunder, hvordan man bruger brugerflader.',
     },
   },
   {
     name: 'Anuhas',
     photo: 'https://i.postimg.cc/RFmkJYt2/anuhasemployee.jpg',
     role: {
-      en: 'support IT Technician',
-      da: 'support IT-tekniker',
+      en: 'Co-founder',
+      da: 'Medstifter',
     },
     bio: {
       en: 'Anuhas is a disciplined IT professional with a strong work ethic and a passion for technology. He is always eager to take on new challenges and provides reliable technical support with a proactive approach and a commitment to getting the job done.',
@@ -57,8 +57,8 @@ export const teamMembers: TeamMember[] = [
     name: 'Selini',
     photo: 'https://i.postimg.cc/kgXd4Y23/seliniemployee.jpg',
     role: {
-      en: 'support IT Technician',
-      da: 'support IT-tekniker',
+      en: 'Co-founder',
+      da: 'Medstifter',
     },
     bio: {
       en: 'Selini is a dedicated support technician with a patient and caring approach to helping customers solve technical issues. She is always ready to assist and has a talent for guiding users through challenges with clear explanations and a calm, friendly attitude.',
