@@ -52,9 +52,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:miraitech@gmail.com" className="flex items-center gap-2 text-steel-400 hover:text-white transition-colors">
+                <a href="mailto:miraitechdenmark@gmail.com" className="flex items-center gap-2 text-steel-400 hover:text-white transition-colors">
                   <Mail className="w-4 h-4 flex-shrink-0" />
-                  miraitech@gmail.com
+                  miraitechdenmark@gmail.com
                 </a>
               </li>
               <li>
