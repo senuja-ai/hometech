@@ -25,8 +25,8 @@ export const teamMembers: TeamMember[] = [
       da: 'Medstifter',
     },
     bio: {
-      en: 'Senuja is a skilled IT professional with a hands-on approach from computer hardware, to tech support. Certified in Windows tech support and programming, he has a talent for explaining complex tech in plain language.',
-      da: 'Senuja er en dygtig IT-professionel med en praktisk tilgang til alt fra computerhardware til teknisk support. Han er certificeret i Windows teknisk support og programmering og har et talent for at forklare kompleks teknologi på et letforståeligt sprog.',
+      en: 'Senuja is a skilled IT professional with a hands-on approach, from hardware and networks to software. Certified in Windows tech support and programming, he works on our AI solutions and smart monitoring systems, and has a talent for explaining complex tech in plain language.',
+      da: 'Senuja er en dygtig IT-professionel med en praktisk tilgang til alt fra hardware og netværk til software. Han er certificeret i Windows teknisk support og programmering, arbejder med vores AI-løsninger og smarte overvågningssystemer og har et talent for at forklare kompleks teknologi på et letforståeligt sprog.',
     },
   },
   {
@@ -37,8 +37,8 @@ export const teamMembers: TeamMember[] = [
       da: 'Stifter',
     },
     bio: {
-      en: 'Sewwandi is the founder of MiraiTech Denmark, with years of IT experience. She excels in customer support and is very helpful. She is good at teaching our customers how to use interfaces.',
-      da: 'Sewwandi er stifteren af MiraiTech Denmark og har mange års erfaring med IT. Hun udmærker sig inden for kundesupport og er meget hjælpsom. Hun er god til at lære vores kunder, hvordan man bruger brugerflader.',
+      en: 'Sewwandi is the founder of MiraiTech Denmark, with years of IT experience. She excels in customer support and is very helpful, guiding clients from the first idea to a running solution. She is good at teaching our customers how to use their new systems, dashboards and interfaces.',
+      da: 'Sewwandi er stifteren af MiraiTech Denmark og har mange års erfaring med IT. Hun udmærker sig inden for kundesupport og er meget hjælpsom, og hun guider kunderne fra den første idé til en løsning i drift. Hun er god til at lære vores kunder at bruge deres nye systemer, dashboards og brugerflader.',
     },
   },
   {
@@ -49,8 +49,8 @@ export const teamMembers: TeamMember[] = [
       da: 'Medstifter',
     },
     bio: {
-      en: 'Anuhas is a disciplined IT professional with a strong work ethic and a passion for technology. He is always eager to take on new challenges and provides reliable technical support with a proactive approach and a commitment to getting the job done.',
-      da: 'Anuhas er en disciplineret IT-professionel med en stærk arbejdsmoral og en passion for teknologi. Han er altid ivrig efter at tage nye udfordringer op og leverer pålidelig teknisk support med en proaktiv tilgang og en forpligtelse til at få arbejdet gjort.',
+      en: 'Anuhas is a disciplined IT professional with a strong work ethic and a passion for technology. He is always eager to take on new challenges and handles installations of networks, sensors and business IT with a proactive approach and a commitment to getting the job done.',
+      da: 'Anuhas er en disciplineret IT-professionel med en stærk arbejdsmoral og en passion for teknologi. Han er altid ivrig efter at tage nye udfordringer op og står for installation af netværk, sensorer og IT til virksomheder med en proaktiv tilgang og en forpligtelse til at få arbejdet gjort.',
     },
   },
   {
@@ -61,8 +61,8 @@ export const teamMembers: TeamMember[] = [
       da: 'Medstifter',
     },
     bio: {
-      en: 'Selini is a dedicated support technician with a patient and caring approach to helping customers solve technical issues. She is always ready to assist and has a talent for guiding users through challenges with clear explanations and a calm, friendly attitude.',
-      da: 'Selini er en dedikeret supporttekniker med en tålmodig og omsorgsfuld tilgang til at hjælpe kunder med at løse tekniske problemer. Hun er altid klar til at hjælpe og har et talent for at guide brugere gennem udfordringer med klare forklaringer og en rolig og venlig attitude.',
+      en: 'Selini is dedicated to support and service, with a patient and caring approach to helping customers solve technical issues, from devices and repairs to their connected systems. She is always ready to assist and has a talent for guiding users through challenges with clear explanations and a calm, friendly attitude.',
+      da: 'Selini er dedikeret til support og service med en tålmodig og omsorgsfuld tilgang til at hjælpe kunder med at løse tekniske problemer, fra enheder og reparationer til deres tilsluttede systemer. Hun er altid klar til at hjælpe og har et talent for at guide brugere gennem udfordringer med klare forklaringer og en rolig og venlig attitude.',
     },
   },
 ];
